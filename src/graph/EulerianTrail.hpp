@@ -20,9 +20,9 @@ pair<V<int>, V<int>> eulerian_trail(int n, const V<pair<int, int>>& edges, bool 
    }
    if(directed ? !((plus == 0 && minus == 0) || (plus == 1 && minus == 1)) : !(odd == 0 || odd == 2)) return {{}, {}};
    if(s == -1) rep(i, 0, n) if(!g[i].empty()) {
-      s = i;
-      break;
-   }
+         s = i;
+         break;
+      }
    V<int> used(m), it(n), vs, es;
    auto dfs = [&](auto&& self, int v, int pe) -> void {
       while(it[v] < sz(g[v])) {

@@ -15,7 +15,9 @@ uint64_t pollard_find(uint64_t n) {
             g = gcd(q, n);
          }
       }
-      if(g == n) do { ys = f(ys), g = gcd(x > ys ? x - ys : ys - x, n); } while(g == 1);
+      if(g == n) do {
+            ys = f(ys), g = gcd(x > ys ? x - ys : ys - x, n);
+         } while(g == 1);
       if(g != n) return g;
    }
 }
