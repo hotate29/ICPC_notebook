@@ -3,7 +3,10 @@
 // 重複あり順序統計木 (Python の SortedList 相当): 各操作 O(log N)
 // pbds の less_equal 罠を避けるため内部で (値, 連番ID) を管理
 template<class T = ll> struct SortedList {
-   __gnu_pbds::tree<pair<T, int>, __gnu_pbds::null_type, less<pair<T, int>>, __gnu_pbds::rb_tree_tag,
+   __gnu_pbds::tree<pair<T, int>,
+                    __gnu_pbds::null_type,
+                    less<pair<T, int>>,
+                    __gnu_pbds::rb_tree_tag,
                     __gnu_pbds::tree_order_statistics_node_update>
        st;
    int uid = 0;
