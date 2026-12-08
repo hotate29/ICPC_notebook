@@ -1,7 +1,9 @@
 // competitive-verifier: STANDALONE
 #include "test/template.hpp"
 #include <cassert>
-#include "src/graph/ShortestPath.hpp"
+#include "src/graph/Dijkstra.hpp"
+#include "src/graph/BellmanFord.hpp"
+#include "src/graph/WarshallFloyd.hpp"
 
 int main() {
    // Dijkstra vs Warshall-Floyd

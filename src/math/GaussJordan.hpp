@@ -43,36 +43,3 @@ template<class T> V<T> linear_eq(V<V<T>> a, const V<T>& b) {
    }
    return x;
 }
-
-// XOR 基底 (降順保持: 最大 XOR・線形独立判定)
-struct XorBasis {
-   V<ll> b;
-   bool add(ll x) {
-      each(v, b) x = min(x, x ^ v);
-      if(!x) return false;
-      b.push_back(x);
-      sort(b.rbegin(), b.rend());
-      return true;
-   }
-   ll max_xor(ll x = 0) const {
-      each(v, b) x = max(x, x ^ v);
-      return x;
-   }
-};
-
-// F2 掃き出し法 (bitset): A は m x n (is_ext=true なら最終列が定数項)
-template<int W> int gauss_f2(V<bitset<W>>& a, int n, bool is_ext = false) {
-   int m = sz(a), r = 0;
-   rep(col, 0, n - is_ext) {
-      int piv = -1;
-      rep(row, r, m) if(a[row][col]) {
-         piv = row;
-         break;
-      }
-      if(piv == -1) continue;
-      swap(a[r], a[piv]);
-      rep(i, 0, m) if(i != r && a[i][col]) a[i] ^= a[r];
-      r++;
-   }
-   return r;
-}

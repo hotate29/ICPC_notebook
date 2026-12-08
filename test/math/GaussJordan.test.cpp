@@ -3,6 +3,8 @@
 #include <cassert>
 #include "src/modint/modint.hpp"
 #include "src/math/GaussJordan.hpp"
+#include "src/math/XorBasis.hpp"
+#include "src/math/GaussF2.hpp"
 
 int main() {
    {

@@ -1,7 +1,10 @@
 // competitive-verifier: STANDALONE
 #include "test/template.hpp"
 #include <cassert>
-#include "src/math/Prime.hpp"
+#include "src/math/IsPrime.hpp"
+#include "src/math/Divisors.hpp"
+#include "src/math/Factorize.hpp"
+#include "src/math/Sieve.hpp"
 
 int main() {
    Sieve sv(1000);

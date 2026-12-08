@@ -1,7 +1,12 @@
 // competitive-verifier: STANDALONE
 #include "test/template.hpp"
 #include <cassert>
-#include "src/geometry/Geometry2D.hpp"
+#include "src/geometry/0Base.hpp"
+#include "src/geometry/Line.hpp"
+#include "src/geometry/Circle.hpp"
+#include "src/geometry/Polygon.hpp"
+#include "src/geometry/ConvexHull.hpp"
+#include "src/geometry/ArgumentSort.hpp"
 
 int main() {
    Point p = lineIntersection({0, 0}, {2, 2}, {0, 2}, {2, 0});
