@@ -56,7 +56,7 @@ gdb -ex "run < in.txt" ./a.out   # 起動して即実行（RE 箇所で自動停
 
 #### RE チェックリスト
 
-- **配列外参照**: 負の添字、`v.size() - 1` の符号なしアンダーフロー（`si(v) - 1` を使う）
+- **配列外参照**: 負の添字、`v.size() - 1` の符号なしアンダーフロー（`sz(v) - 1` を使う）
 - **空コンテナ参照**: 空の `vector` / `queue` / `pq` / `set` に対する `.back()`, `.top()`, `.pop()`, `*begin()`
 - **ソート比較関数**: `cmp(a, a)` が `true`（`<=` を書いてしまった等）だと `std::sort` が範囲外アクセスで SEGV
 - **その他**: ゼロ除算（`% 0`, `/ 0`）、再帰深すぎ（スタック溢れ）、`__lg(0)`
@@ -64,14 +64,16 @@ gdb -ex "run < in.txt" ./a.out   # 起動して即実行（RE 箇所で自動停
 #### TLE / MLE チェックリスト
 
 - **入出力**: `endl` の連発（`'\n'` を使う）、`cin.tie(0)` 忘れ
-- **STL の罠**: `std::lower_bound(all(s), x)` は `set/map` で $O(N)$（`s.lower_bound(x)` を使う）、`unordered_map` ハック（`hash_map.hpp` を使う）、関数の引数で `vector` / `string` を値渡し
+- **STL の罠**: `std::lower_bound(all(s), x)` は `set/map` で $O(N)$（`s.lower_bound(x)` を使う）、`unordered_map` ハック（`pbds.hpp` の `HashSet` を使う）、関数の引数で `vector` / `string` を値渡し
 - **目安**: 1 秒 $\approx 10^8$ 演算 / `ll` $10^7$ 個 $\approx 80\text{ MB}$、`int` $10^7$ 個 $\approx 40\text{ MB}$
 
 #### ストレスチェック & 本ライブラリ固有の注意点
 
-- **ランダムテスト**: 愚直解 `naive.cpp` と小さい入力（$N \le 6$＋境界値）を出す `gen.cpp` を用意し `sh random_test.sh naive sol gen` で最小反例を見つける
+- **ランダムテスト**: 愚直解 `naive` と小入力 ($N \le 6$＋境界値) を出す `gen` を用意し `while ./gen > in && diff <(./naive < in) <(./sol < in); do :; done` で最小反例を見つける
 - **本ライブラリと ACL の違いに注意**:
-  - `floor_sum(n, a, b, c)` は **最後が分母 `c`**（ACL は 2 番目が分母）
-  - `mcf(s, t, f)` は費用 `ll` のみ返し、流し切れないと `-1`
-  - `crt(b, c)` は解なしで `{0, -1}`（ACL は `{0, 0}`）
-  - `segtree` は `get(p)` 無し（`prod(p, p+1)`）、`z_algorithm` は `vector<T>` 用、`UnionFind::merge` は `bool` 返却
+  - `UnionFind` は `find` (= `leader`)、`merge` は `bool` 返却（新規連結なら `true`）
+  - `Dinic` は `add` / `flow`、最小カットの $s$ 側は `flow(s, t)` 後の `lv[v] < 0`
+  - `mm` (`modint.hpp`) は値 `.x`、`==` / `!=` / 単項 `-` 未定義
+  - `FFT` は `conv(V<mm>, V<mm>)`、`SA(s)` は `{sa, lcp}` 同時返却、`Zalgorithm` は `Z(s)`
+  - `SegTree` / `LazySegTree` の `max_right` / `min_left` はラムダを第 2 引数で渡す
+  - `MinCostFlow::flow(s, t, limit, has_neg)` は負コスト辺ありなら `has_neg = true`
