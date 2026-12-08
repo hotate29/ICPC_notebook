@@ -1,23 +1,48 @@
-#### ビット演算（`gnu++17`）
+#### C++20 → `gnu++17` 書き換え早見表
+
+| C++20 / 23 の書き方 | `gnu++17` での対応（`x > 0` 注意） |
+| --- | --- |
+| `popcount(x)` | `__builtin_popcountll(x)`（32bit は `ll` なし） |
+| `countr_zero(x)` | `x ? __builtin_ctzll(x) : 64` |
+| `countl_zero(x)` | `x ? __builtin_clzll(x) : 64` |
+| `bit_width(x)` | `x ? __lg(x) + 1 : 0`（最上位 1 は `__lg(x)`） |
+| `bit_floor(x)` | `x ? 1ULL << __lg(x) : 0` |
+| `bit_ceil(x)` | `x <= 1 ? 1ULL : 1ULL << (__lg(x - 1) + 1)` |
+| `has_single_bit(x)` | `x > 0 && (x & (x - 1)) == 0` |
+| `ssize(a)` | `sz(a)`（= `ll(a.size())`） |
+| `s.contains(x)` (`set`/`map`) | `s.count(x)` / `s.find(x) != s.end()` |
+| `s.contains(t)` (`string`) | `s.find(t) != string::npos` |
+| `s.starts_with(t)` | `s.rfind(t, 0) == 0` |
+| `s.ends_with(t)` | `s.size() >= t.size() && s.compare(s.size() - t.size(), t.size(), t) == 0` |
+| `erase(v, x)` / `erase_if` | `v.erase(remove(v.begin(), v.end(), x), v.end())` |
+| `ranges::sort(a)` 等 | `sort(a.begin(), a.end())`（`reverse` / `fill` 等も同様） |
+| `midpoint(a, b)` / `lerp(a, b, t)` | `a + (b - a) / 2` / `a * (1 - t) + b * t` |
+| `numbers::pi` / `numbers::phi` | `acosl(-1)` / `(sqrt(5.0) + 1) / 2` |
+| `void f(auto x)` | `template<class T> void f(T x)`（※ラムダの `auto` 引数は OK） |
+| `v.emplace_back(a, b)` (構造体) | `v.push_back({a, b})`（コンストラクタ未定義の構造体） |
+
+#### ビット演算・STL 小技
 
 - **部分集合列挙**（`mask` の空でない部分集合を降順に列挙、全体で $O(3^N)$）:
   `for(int s = mask; s > 0; s = (s - 1) & mask)`
 - **サイズ $k$ の部分集合列挙（Gosper's hack）**:
   `int c = s & -s, r = s + c; s = (((r ^ s) >> 2) / c) | r;`（初期値 `s = (1 << k) - 1`、`s < (1 << n)` の間）
-- **組み込みビット関数（64bit は末尾に `ll`、0 渡しは `ctz/clz/__lg` 未定義に注意）**:
-  - `__builtin_popcountll(x)`: 立っている bit 数
-  - `__builtin_ctzll(x)`: 末尾の 0 の個数（最下位 1 の位置）
-  - `__builtin_clzll(x)`: 先頭の 0 の個数（64bit なので最上位 1 の位置は `63 - __builtin_clzll(x)`）
-  - `__lg(x)`: $\lfloor \log_2 x \rfloor$（`x > 0`）
-
-#### C++ STL・`bitset` 小技
-
 - **`bitset` の立っている bit だけ走査**:
   `for(size_t i = bs._Find_first(); i < bs.size(); i = bs._Find_next(i))`
 - **配列の部分ソート・順列**:
   - `nth_element(a.begin(), a.begin() + k, a.end())`: $k$ 番目だけ $O(N)$ で確定
   - `do { ... } while(next_permutation(a.begin(), a.end()));`（事前に `sort` 必須）
   - `auto [mn, mx] = minmax_element(a.begin(), a.end());`
+- **ラムダ再帰（`auto&& self` 方式：`std::function` より高速、戻り値型 `-> T` を明示）**:
+
+```cpp
+auto dfs = [&](auto&& self, int v, int p) -> ll {
+   ll res = 1;
+   for(int to : g[v]) if(to != p) res += self(self, to, v);
+   return res;
+};
+ll ans = dfs(dfs, 0, -1);
+```
 
 #### ゲーム理論（Nim・Grundy 数）
 
