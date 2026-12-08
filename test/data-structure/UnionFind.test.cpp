@@ -5,14 +5,14 @@
 int main() {
    cin.tie(0)->sync_with_stdio(0);
 
-   ll N, Q;
+   int N, Q;
    cin >> N >> Q;
 
-   UF uf(N);
+   UnionFind uf(N);
    while(Q--) {
-      ll t, u, v;
+      int t, u, v;
       cin >> t >> u >> v;
-      if(t == 0) uf.unite(u, v);
-      else cout << (uf.root(u) == uf.root(v)) << '\n';
+      if(t == 0) uf.merge(u, v);
+      else cout << uf.same(u, v) << '\n';
    }
 }
