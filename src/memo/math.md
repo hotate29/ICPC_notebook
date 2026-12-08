@@ -122,8 +122,7 @@ $\sqrt{1-x}=1-\frac{1}{2}x-\frac{1}{8}x^2-\frac{1}{16}x^3-\frac{5}{128}x^4-\dots
 
 $\frac{1}{\sqrt{1-x}}=1+\frac{1}{2}x+\frac{3}{8}x^2+\frac{5}{16}x^3+\frac{35}{128}x^4-\dots=\sum_{n=0}^\infty \frac{(2n)!}{4^n n!}x^n$
 
-$\frac{1-\sqrt{1-4x}}
-{2x}=1+x+2x^2+5x^3+14x^4+\dots=\sum_{n=0}^\infty C_nx^n=\sum_{n=0}^\infty \frac{(2n)!}{(n+1)!n!}x^n$ (カタラン数)
+$\frac{1-\sqrt{1-4x}}{2x}=1+x+2x^2+5x^3+14x^4+\dots=\sum_{n=0}^\infty C_nx^n=\sum_{n=0}^\infty \frac{(2n)!}{(n+1)!n!}x^n$ (カタラン数)
 
 $\frac{1}{\sqrt{1-4x}}=\sum_{n=0}^\infty\binom{2n}{n}x^n$
 
