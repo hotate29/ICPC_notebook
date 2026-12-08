@@ -1,8 +1,8 @@
-#### コンパイル・実行・計測（Linux / GCC）
+#### コンパイル・実行・計測（ジャッジ: `g++ -g -O2 -std=gnu++17 -static`）
 
 ```sh
 # 強力デバッグ（配列外・UB・符号付き溢れ・STL破壊を即検出）
-g++ -std=gnu++20 -O2 -g -Wall -Wextra -Wshadow -Wconversion \
+g++ -std=gnu++17 -O2 -g -Wall -Wextra -Wshadow -Wconversion \
     -fsanitize=address,undefined -D_GLIBCXX_DEBUG -DLOCAL a.cpp
 # スタック上限解放（深い再帰での RE 対策）
 ulimit -s unlimited
@@ -40,7 +40,7 @@ gdb -ex "run < in.txt" ./a.out   # 起動して即実行（RE 箇所で自動停
 #define dbg(x) ((void)0)
 #define dbgv(v) ((void)0)
 #endif
-// 浮動小数点の NaN / Inf / 0除算発生瞬間に SIGFPE で落とす (<cfenv>, Linux)
+// 浮動小数点の NaN / Inf / 0除算発生瞬間に SIGFPE で落とす (<cfenv>)
 // feenableexcept(FE_INVALID | FE_OVERFLOW | FE_DIVBYZERO);
 ```
 

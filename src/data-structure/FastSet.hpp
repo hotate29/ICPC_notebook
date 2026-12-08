@@ -27,8 +27,8 @@ struct FastSet {
          if(i / B >= sz(a[h])) break;
          u64 d = a[h][i / B] >> (i % B);
          if(d) {
-            i += countr_zero(d);
-            while(h--) i = i * B + countr_zero(a[h][i]);
+            i += __builtin_ctzll(d);
+            while(h--) i = i * B + __builtin_ctzll(a[h][i]);
             return i;
          }
          i /= B;
@@ -41,7 +41,7 @@ struct FastSet {
          if(i < 0) break;
          u64 d = a[h][i / B] << (~i % B);
          if(d) {
-            i -= countl_zero(d);
+            i -= __builtin_clzll(d);
             while(h--) i = i * B + __lg(a[h][i]);
             return i;
          }

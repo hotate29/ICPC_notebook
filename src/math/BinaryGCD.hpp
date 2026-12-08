@@ -1,4 +1,4 @@
-u64 ctz(u64 x) { return countr_zero(x); }
+u64 ctz(u64 x) { return __builtin_ctzll(x); }
 u64 binary_gcd(u64 x, u64 y) {
    if(!x || !y) return x | y;
    u64 n = ctz(x), m = ctz(y);

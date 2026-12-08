@@ -4,8 +4,9 @@ template<class S, S (*op)(S, S), S (*e)(), class F, S (*mp)(F, S), F (*comp)(F, 
    V<S> d;
    V<F> lz;
    LazySegTree(int n_ = 0) : LazySegTree(V<S>(n_, e())) {}
-   LazySegTree(const V<S>& v)
-       : n(sz(v)), s(bit_ceil(size_t(n))), lg(countr_zero(size_t(s))), d(2 * s, e()), lz(s, id()) {
+   LazySegTree(const V<S>& v) : n(sz(v)), s(1), lg(0) {
+      while(s < n) s <<= 1, lg++;
+      d.assign(2 * s, e()), lz.assign(s, id());
       rep(i, 0, n) d[s + i] = v[i];
       for(int i = s - 1; i >= 1; i--) update(i);
    }

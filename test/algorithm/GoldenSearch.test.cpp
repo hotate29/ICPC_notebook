@@ -6,7 +6,7 @@ double argument_tolerance(double l, double r) {
    return 64 * numeric_limits<double>::epsilon() * max({1.0, abs(l), abs(r)});
 }
 
-void verify_unique_maximum(double l, double r, double expected, auto f) {
+template<class F> void verify_unique_maximum(double l, double r, double expected, F f) {
    int calls = 0;
    auto checked_f = [&](double x) {
       ++calls;
@@ -30,7 +30,7 @@ int main() {
       double width = pow(10.0, 9 * unit() - 3);
       double l = center - width / 2;
       double r = center + width / 2;
-      double expected = lerp(l, r, unit());
+      double t0 = unit(), expected = l * (1 - t0) + r * t0;
 
       verify_unique_maximum(l, r, expected, [=](double x) {
          double z = (x - expected) / width;
@@ -54,8 +54,9 @@ int main() {
    rep(iteration, 0, 5000) {
       double l = (2 * unit() - 1) * 1e4;
       double r = l + pow(10.0, 6 * unit() - 2);
-      double plateau_l = lerp(l, r, unit() * 0.4);
-      double plateau_r = lerp(l, r, 0.6 + unit() * 0.4);
+      double t1 = unit() * 0.4, t2 = 0.6 + unit() * 0.4;
+      double plateau_l = l * (1 - t1) + r * t1;
+      double plateau_r = l * (1 - t2) + r * t2;
       double scale = r - l;
       auto f = [=](double x) {
          if(x < plateau_l) return (x - plateau_l) / scale;

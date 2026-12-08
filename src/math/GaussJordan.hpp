@@ -2,8 +2,8 @@
 // is_ext=true なら拡大係数行列 (最終列はピボットにしない)。rank を返す
 template<class T> bool gj_zero(const T& v) {
    if constexpr(is_floating_point_v<T>) return fabs(v) < 1e-9;
-   else if constexpr(requires { v.x; }) return v.x == 0;
-   else return v == T(0);
+   else if constexpr(is_arithmetic_v<T>) return v == T(0);
+   else return v.x == 0;
 }
 template<class T> int gauss_jordan(V<V<T>>& a, bool is_ext = false) {
    int m = sz(a), n = sz(a[0]), r = 0;

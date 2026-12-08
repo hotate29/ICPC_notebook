@@ -1,17 +1,18 @@
-#### ビット演算・`<bit>` (C++20)
+#### ビット演算（`gnu++17`）
 
 - **部分集合列挙**（`mask` の空でない部分集合を降順に列挙、全体で $O(3^N)$）:
   `for(int s = mask; s > 0; s = (s - 1) & mask)`
 - **サイズ $k$ の部分集合列挙（Gosper's hack）**:
   `int c = s & -s, r = s + c; s = (((r ^ s) >> 2) / c) | r;`（初期値 `s = (1 << k) - 1`、`s < (1 << n)` の間）
-- **C++20 `<bit>`（符号なし型 `uint64_t` 等を渡す）**:
-  - `popcount(x)`: 立っている bit 数 / `countr_zero(x)`: 末尾の 0 の個数（LSB 位置）
-  - `countl_zero(x)`: 先頭の 0 の個数 / `bit_width(x)`: 表現に必要な bit 数（$\lfloor \log_2 x \rfloor + 1$、`0` は `0`）
-  - `bit_ceil(x)` / `bit_floor(x)`: $x$ 以上の最小 / $x$ 以下の最大の 2 べき
+- **組み込みビット関数（64bit は末尾に `ll`、0 渡しは `ctz/clz/__lg` 未定義に注意）**:
+  - `__builtin_popcountll(x)`: 立っている bit 数
+  - `__builtin_ctzll(x)`: 末尾の 0 の個数（最下位 1 の位置）
+  - `__builtin_clzll(x)`: 先頭の 0 の個数（64bit なので最上位 1 の位置は `63 - __builtin_clzll(x)`）
+  - `__lg(x)`: $\lfloor \log_2 x \rfloor$（`x > 0`）
 
 #### C++ STL・`bitset` 小技
 
-- **`bitset` の立っている bit だけ走査（GCC 拡張）**:
+- **`bitset` の立っている bit だけ走査**:
   `for(size_t i = bs._Find_first(); i < bs.size(); i = bs._Find_next(i))`
 - **配列の部分ソート・順列**:
   - `nth_element(a.begin(), a.begin() + k, a.end())`: $k$ 番目だけ $O(N)$ で確定

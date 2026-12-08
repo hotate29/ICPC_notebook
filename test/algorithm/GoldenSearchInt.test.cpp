@@ -10,7 +10,7 @@ ll expected_calls(ll l, ll r) {
 }
 
 // f の最大値を達成する x の範囲が [lo, hi] で，最大値が mx
-void verify(ll l, ll r, ll lo, ll hi, auto mx, auto f) {
+template<class T, class F> void verify(ll l, ll r, ll lo, ll hi, T mx, F f) {
    ll calls = 0;
    auto [x, fx] = golden(l, r, [&](ll y) {
       ++calls;

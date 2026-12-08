@@ -5,7 +5,7 @@ template<class T = ll> struct Doubling {
    V<V<int>> nxt;
    V<V<T>> val;
    Doubling(const V<int>& to, const V<T>& w, ll max_k)
-       : n(sz(to)), lg(max(1, int(bit_width(uint64_t(max_k))))), nxt(lg, V<int>(n, -1)), val(lg, V<T>(n, 0)) {
+       : n(sz(to)), lg(max_k ? __lg(max_k) + 1 : 1), nxt(lg, V<int>(n, -1)), val(lg, V<T>(n, 0)) {
       nxt[0] = to, val[0] = w;
       rep(k, 0, lg - 1) rep(i, 0, n) {
          int m = nxt[k][i];

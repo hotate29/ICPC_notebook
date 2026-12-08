@@ -21,7 +21,7 @@ void fft(V<mm>& a) {
             a[i] = x + y;
             a[i + w] = x - y;
          }
-         s *= z[countr_zero<uint64_t>(~k)];
+         s *= z[__builtin_ctzll(~uint64_t(k))];
       }
    }
 }
@@ -47,13 +47,14 @@ void ifft(V<mm>& a) {
             a[i] = x + y;
             a[i + w] = (x - y) * s;
          }
-         s *= z[countr_zero<uint64_t>(~k)];
+         s *= z[__builtin_ctzll(~uint64_t(k))];
       }
    }
 }
 V<mm> conv(V<mm> a, V<mm> b) {
    if(a.empty() || b.empty()) return {};
-   size_t s = sz(a) + sz(b) - 1, n = bit_ceil(s);
+   size_t s = sz(a) + sz(b) - 1, n = 1;
+   while(n < s) n <<= 1;
    // if(min(sz(a), sz(b)) <= 60) 愚直に掛け算
    a.resize(n);
    b.resize(n);

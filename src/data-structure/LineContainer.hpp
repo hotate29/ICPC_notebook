@@ -7,12 +7,12 @@ struct Line {
 struct LineContainer : set<Line, less<>> {
    // floored division (b > 0)
    ll div(ll a, ll b) { return a / b - (a % b < 0); }
-   bool check(auto x, auto y) {
+   template<class It> bool check(It x, It y) {
       x->p = div(x->b - y->b, y->a - x->a);
       return x->p >= y->p;
    }
    void add(ll a, ll b) {  // add line ax + b
-      auto [z, f] = emplace(a, b, LLONG_MAX);
+      auto [z, f] = insert(Line{a, b, LLONG_MAX});
       chmax(z->b, b);
       auto y = z++, x = y;
       while(z != end() && check(y, z)) z = erase(z);
