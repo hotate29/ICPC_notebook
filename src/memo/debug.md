@@ -1,8 +1,8 @@
-#### コンパイル・実行・計測（ジャッジ: `g++ -g -O2 -std=gnu++17 -static`）
+#### コンパイル・実行・計測（ジャッジ: `g++ -g -O2 -std=gnu++20 -static`）
 
 ```sh
 # 強力デバッグ（配列外・UB・符号付き溢れ・STL破壊を即検出）
-g++ -std=gnu++17 -O2 -g -Wall -Wextra -Wshadow -Wconversion \
+g++ -std=gnu++20 -O2 -g -Wall -Wextra -Wshadow -Wconversion \
     -fsanitize=address,undefined -D_GLIBCXX_DEBUG -DLOCAL a.cpp
 # スタック上限解放（深い再帰での RE 対策）
 ulimit -s unlimited
