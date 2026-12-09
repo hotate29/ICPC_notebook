@@ -6,8 +6,8 @@ struct WaveletMatrix {
       V<int> s;
       BV(int n_ = 0) : b(n_ / 64 + 1), s(n_ / 64 + 1) {}
       void set(int i) { b[i >> 6] |= 1ULL << (i & 63); }
-      void build() { rep(i, 0, sz(b) - 1) s[i + 1] = s[i] + __builtin_popcountll(b[i]); }
-      int rank(int i) const { return s[i >> 6] + __builtin_popcountll(b[i >> 6] & ((1ULL << (i & 63)) - 1)); }
+      void build() { rep(i, 0, sz(b) - 1) s[i + 1] = s[i] + popcount(b[i]); }
+      int rank(int i) const { return s[i >> 6] + popcount(b[i >> 6] & ((1ULL << (i & 63)) - 1)); }
    };
    int n, lg;
    V<BV> bv;
@@ -15,7 +15,7 @@ struct WaveletMatrix {
    WaveletMatrix(V<ll> v = {}) : n(sz(v)) {
       uint64_t mx = 0;
       each(x, v) chmax(mx, uint64_t(x));
-      lg = mx ? __lg(mx) + 1 : 0;
+      lg = bit_width(mx);
       bv.assign(lg, BV(n)), mid.assign(lg, 0);
       for(int h = lg - 1; h >= 0; h--) {
          V<ll> zero, one;

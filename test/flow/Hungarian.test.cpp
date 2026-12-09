@@ -8,12 +8,12 @@ ll brute(const V<V<ll>>& a) {
    V<ll> dp(1LL << m, INF);
    dp[0] = 0;
    rep(S, 0, 1LL << m) {
-      ll i = __builtin_popcountll(uint64_t(S));
+      ll i = popcount(uint64_t(S));
       if(i >= n || dp[S] == INF) continue;
       rep(j, 0, m) if(!(S >> j & 1)) chmin(dp[S | 1LL << j], dp[S] + a[i][j]);
    }
    ll ans = INF;
-   rep(S, 0, 1LL << m) if(__builtin_popcountll(uint64_t(S)) == n) chmin(ans, dp[S]);
+   rep(S, 0, 1LL << m) if(popcount(uint64_t(S)) == n) chmin(ans, dp[S]);
    return ans;
 }
 

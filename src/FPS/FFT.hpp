@@ -20,8 +20,7 @@ void fft(V<mm>& a) {
 }
 V<mm> conv(V<mm> a, V<mm> b) {
    if(a.empty() || b.empty()) return {};
-   size_t s = sz(a) + sz(b) - 1, n = 1;
-   while(n < s) n <<= 1;
+   size_t s = sz(a) + sz(b) - 1, n = bit_ceil(s);
    // if(min(sz(a), sz(b)) <= 60) 愚直に掛け算
    a.resize(n);
    b.resize(n);
@@ -29,7 +28,7 @@ V<mm> conv(V<mm> a, V<mm> b) {
    fft(b);
    mm inv = mm(n).inv();
    rep(i, 0, n) a[i] *= b[i] * inv;
-   reverse(a.begin() + 1, a.end());
+   ranges::reverse(a | views::drop(1));
    fft(a);
    a.resize(s);
    return a;

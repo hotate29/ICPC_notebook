@@ -32,8 +32,8 @@ struct Dinic {
    ll flow(ll s, ll t, ll f = INF) {  // s != t
       ll r = 0;
       while(1) {
-         fill(lv.begin(), lv.end(), -1);
-         fill(it.begin(), it.end(), 0);
+         ranges::fill(lv, -1);
+         ranges::fill(it, 0);
          lv[t] = 0;
          V<ll> q{t};
          for(ll j = 0; j < sz(q) && lv[s] < 0; j++)

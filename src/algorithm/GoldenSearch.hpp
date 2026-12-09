@@ -1,11 +1,11 @@
 // return {argmax, max}
 // f は [l, r] 上で上に単峰であること
-template<class F> auto golden(double l, double r, F f) {
-   const double p = (sqrt(5.0) - 1) / 2;
-   double r2 = l * (1 - p) + r * p;
+auto golden(double l, double r, auto f) {
+   const double p = numbers::phi - 1;
+   double r2 = lerp(l, r, p);
    auto fr = f(r2);
    rep(i, 0, 80) {  // phi^80 = 5e16
-      double l2 = r * (1 - p) + l * p;
+      double l2 = lerp(r, l, p);
       auto fl = f(l2);
       // maximize
       if(fl < fr) l = r, r = l2;

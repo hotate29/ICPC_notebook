@@ -3,9 +3,7 @@ template<class S, S (*op)(S, S), S (*e)()> struct SegTree {
    int n, s, lg;
    V<S> d;
    SegTree(int n_ = 0) : SegTree(V<S>(n_, e())) {}
-   SegTree(const V<S>& v) : n(sz(v)), s(1), lg(0) {
-      while(s < n) s <<= 1, lg++;
-      d.assign(2 * s, e());
+   SegTree(const V<S>& v) : n(sz(v)), s(bit_ceil(size_t(n))), lg(countr_zero(size_t(s))), d(2 * s, e()) {
       rep(i, 0, n) d[s + i] = v[i];
       for(int i = s - 1; i >= 1; i--) update(i);
    }

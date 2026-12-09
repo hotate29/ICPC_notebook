@@ -16,7 +16,7 @@ struct BIT {
    ll lower_bound(ll w) {
       if(w <= 0) return 0;
       ll x = 0, n = sz(a) - 1;
-      for(ll k = 1LL << __lg(max(n, 1LL)); k; k >>= 1)
+      for(ll k = bit_floor(size_t(max(n, 1LL))); k; k >>= 1)
          if(x + k <= n && a[x + k] < w) w -= a[x + k], x += k;
       return x;
    }

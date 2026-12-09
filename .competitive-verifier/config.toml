@@ -3,4 +3,4 @@ read_macros = false
 
 [[languages.cpp.environments]]
 CXX = ".competitive-verifier/g++"
-CXXFLAGS = ["-std=gnu++17", "-Wall", "-Wextra", "-Wshadow", "-O2"]
+CXXFLAGS = ["-std=c++20", "-Wall", "-Wextra", "-Wshadow", "-O2"]

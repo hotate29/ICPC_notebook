@@ -9,7 +9,7 @@ bool miller_rabin(uint64_t n) {
    if(n < 2) return false;
    if(n % 2 == 0) return n == 2;
    uint64_t d = n - 1;
-   int s = __builtin_ctzll(d);
+   int s = countr_zero(d);
    d >>= s;
    for(uint64_t a : {2ULL, 325ULL, 9375ULL, 28178ULL, 450775ULL, 9780504ULL, 1795265022ULL}) {
       if(a % n == 0) continue;

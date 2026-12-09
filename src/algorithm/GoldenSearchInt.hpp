@@ -1,6 +1,6 @@
 // return {argmax, max}
 // f は [l, r] 上で上に単峰であること
-template<class F> auto golden(ll l, ll r, F f) {
+auto golden(ll l, ll r, auto f) {
    ll a = l - 1, u = 1, v = 1;
    while(u + v < r - l + 2) tie(u, v) = pair(v, u + v);
    auto g = [&](ll x) { return f(min(a + x, r)); };
